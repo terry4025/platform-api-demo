@@ -276,17 +276,20 @@ function ruleCard(r) {
     </div>`;
 }
 
-function bindRuleCards() {
-  document.querySelectorAll("[data-toggle]").forEach((b) => b.addEventListener("click", () => {
+function bindRuleCards(root = document) {
+  root.querySelectorAll("[data-toggle]").forEach((b) => b.addEventListener("click", () => {
     const on = !b.classList.contains("on");
     b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
     document.querySelector(`[data-toggle-label="${b.dataset.toggle}"]`).textContent = on ? "켜짐" : "꺼짐";
   }));
-  document.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => saveRule(b.dataset.save, b)));
-  document.querySelectorAll("[data-input]").forEach((i) => i.addEventListener("keydown", (e) => { if (e.key === "Enter") saveRule(i.dataset.input); }));
+  root.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => saveRule(b.dataset.save, b)));
+  root.querySelectorAll("[data-input]").forEach((i) => i.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); saveRule(i.dataset.input, root.querySelector(`[data-save="${i.dataset.input}"]`)); } }));
 }
 
+const saving = new Set();
 async function saveRule(key, btn) {
+  if (saving.has(key)) return;
+  saving.add(key);
   const rule = state.rules.find((r) => r.key === key);
   const err = document.querySelector(`[data-err="${key}"]`);
   err.classList.remove("show");
@@ -300,8 +303,8 @@ async function saveRule(key, btn) {
     state.rules[idx] = updated;
     const card = document.getElementById(`rule-${key.replace(/\./g, "-")}`);
     card.outerHTML = ruleCard(updated);
-    bindRuleCards();
     const fresh = document.getElementById(`rule-${key.replace(/\./g, "-")}`);
+    bindRuleCards(fresh);
     fresh.classList.add("flash"); setTimeout(() => fresh.classList.remove("flash"), 1200);
     await runQuote(true);
   } catch (e) {
@@ -309,6 +312,7 @@ async function saveRule(key, btn) {
     err.classList.add("show");
     toast(e.message, "bad", e.code);
   } finally {
+    saving.delete(key);
     if (btn && document.body.contains(btn)) { btn.disabled = false; btn.textContent = "저장"; }
   }
 }
