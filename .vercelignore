@@ -1,0 +1,11 @@
+.venv
+tests
+.pytest_cache
+__pycache__
+*.db
+alembic
+alembic.ini
+docker-compose.yml
+Dockerfile
+requirements-dev.txt
+.github
