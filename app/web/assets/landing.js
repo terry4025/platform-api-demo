@@ -4,7 +4,7 @@
   const ctx = canvas.getContext("2d");
   let mouseMoved = false;
   const pointer = { x: 0.5 * innerWidth, y: 0.5 * innerHeight };
-  const params = { pointsNumber: 40, widthFactor: 10, spring: 0.25, friction: 0.5 };
+  const params = { pointsNumber: 40, widthFactor: 7, spring: 0.25, friction: 0.5 };
   const trail = Array.from({ length: params.pointsNumber }, () => ({ x: pointer.x, y: pointer.y, dx: 0, dy: 0 }));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
