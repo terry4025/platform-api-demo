@@ -268,7 +268,7 @@ function ruleCard(r) {
       <div class="rule-desc">${esc(r.description)}</div>
       <div class="rule-edit">
         ${input}
-        <input class="input" data-reason="${r.key}" placeholder="변경 사유 (선택) · 예: 연말 프로모션" maxlength="300" />
+        <input class="input" data-reason="${r.key}" placeholder="변경 사유 (선택)" title="예: 연말 프로모션 기간 수수료 조정" maxlength="300" />
         <button class="btn btn-primary" data-save="${r.key}">저장</button>
       </div>
       <div class="rule-err" data-err="${r.key}"></div>

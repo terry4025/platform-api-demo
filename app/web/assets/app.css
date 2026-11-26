@@ -103,6 +103,9 @@ a.card-d:hover { transform: translateY(-2px); }
 .tl .s { margin-top: 6px; font-size: 13px; line-height: 1.6; color: #bccdd4; }
 .landing footer { padding: 56px 0 40px; color: #9bb1bb; font-size: 13px; line-height: 1.7; }
 
+.hero p.lead { text-shadow: 0 1px 12px rgba(6, 18, 25, 0.9); }
+.hero h1 { filter: drop-shadow(0 2px 18px rgba(6, 18, 25, 0.8)); }
+
 /* ══════════════════ 관리자 ══════════════════ */
 body.admin { background: var(--bg); }
 .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(1200px 600px at 10% -10%, #d5f5ef 0%, transparent 60%), radial-gradient(900px 500px at 110% 110%, #dbeefe 0%, transparent 55%), var(--bg); }
