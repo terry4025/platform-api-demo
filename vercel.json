@@ -1,4 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["icn1"]
+  "regions": ["icn1"],
+  "builds": [
+    { "src": "index.py", "use": "@vercel/python", "config": { "includeFiles": ["app/**"] } }
+  ],
+  "routes": [{ "src": "/(.*)", "dest": "index.py" }]
 }

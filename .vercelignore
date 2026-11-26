@@ -9,3 +9,7 @@ docker-compose.yml
 Dockerfile
 requirements-dev.txt
 .github
+
+.env.local
+.env
+.git

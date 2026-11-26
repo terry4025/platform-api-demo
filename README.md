@@ -10,10 +10,10 @@
 
 | 바로가기 | 주소 |
 |---|---|
-| 데모 소개 | __DEMO_URL__ |
-| API 명세서 (Swagger) | __DEMO_URL__/docs |
-| 룰 관리 관리자 화면 | __DEMO_URL__/admin |
-| DB 스키마 (ERD) | __DEMO_URL__/erd |
+| 데모 소개 | https://platform-db-api-demo.vercel.app |
+| API 명세서 (Swagger) | https://platform-db-api-demo.vercel.app/docs |
+| 룰 관리 관리자 화면 | https://platform-db-api-demo.vercel.app/admin |
+| DB 스키마 (ERD) | https://platform-db-api-demo.vercel.app/erd |
 
 > 데모 계정 (비밀번호 공통 `demo1234`) — `admin@demo.kr` 관리자 · `ops@demo.kr` 운영자 · `supplier@demo.kr` 공급자 · `customer@demo.kr` 고객
 
