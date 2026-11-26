@@ -32,8 +32,8 @@
       p.y += p.dy;
     });
     const g = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    g.addColorStop(0, "rgba(139, 92, 246, 1)");
-    g.addColorStop(1, "rgba(59, 130, 246, 1)");
+    g.addColorStop(0, "rgba(45, 212, 191, 1)");
+    g.addColorStop(1, "rgba(2, 132, 199, 1)");
     ctx.strokeStyle = g;
     ctx.lineCap = "round";
     ctx.beginPath();
